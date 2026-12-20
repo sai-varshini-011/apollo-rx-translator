@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#087f7a">
+    <meta name="description" content="A friendly, self-contained healthcare shopping and services demo.">
+    <title>Apollo 24|7 — Care, made simpler</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">
+      <span class="announcement-dot" aria-hidden="true"></span>
+      Your health, just a little closer <span class="announcement-divider">·</span> Care that comes to you
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Apollo 24|7 home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span class="brand-name">Apollo <strong>24|7</strong></span>
+      </a>
+
+      <div class="header-location">
+        <span class="eyebrow">Delivering to</span>
+        <button class="location-button" id="locationButton" type="button" aria-expanded="false" aria-controls="locationPopover">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.1c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></svg>
+          <span id="currentLocation">Indiranagar, Bengaluru</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+        </button>
+        <div class="location-popover" id="locationPopover" hidden>
+          <label for="locationSearch">Choose your location</label>
+          <div class="location-input-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+            <input id="locationSearch" type="text" placeholder="Search area or pincode" autocomplete="off">
+          </div>
+          <div class="location-options" id="locationOptions">
+            <button type="button" data-location="Indiranagar, Bengaluru">Indiranagar, Bengaluru <span>560038</span></button>
+            <button type="button" data-location="Koramangala, Bengaluru">Koramangala, Bengaluru <span>560034</span></button>
+            <button type="button" data-location="HSR Layout, Bengaluru">HSR Layout, Bengaluru <span>560102</span></button>
+            <button type="button" data-location="Whitefield, Bengaluru">Whitefield, Bengaluru <span>560066</span></button>
+          </div>
+          <p class="popover-note">Showing sample locations for this demo</p>
+        </div>
+      </div>
+
+      <form class="search-form" id="searchForm" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+        <input id="searchInput" type="search" placeholder="Search medicines, health products..." aria-label="Search medicines and services" autocomplete="off">
+        <kbd>⌘ K</kbd>
+      </form>
+
+      <button class="cart-button" id="cartButton" type="button" aria-label="Open cart, 0 items">
+        <span class="cart-icon-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </span>
+        <span class="cart-button-text">Cart</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero-shell">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="hero-kicker"><span class="sparkle" aria-hidden="true">✦</span> A healthier you starts here</div>
+            <h1>Good health.<br><span>Made simple.</span></h1>
+            <p>Medicines, tests and trusted doctors — thoughtful care for every day.</p>
+            <div class="hero-actions">
+              <button class="button button-light" id="openPrescription" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h6l5 5v13H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h5M9 14h6M9 17h4"/></svg>
+                Upload &amp; Translate Prescription
+                <span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+              <span class="hero-assurance"><span class="assurance-check">✓</span> Your care, on your terms</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+            <div class="hero-cross">+</div>
+            <div class="hero-card hero-card-main">
+              <div class="hero-card-top"><span class="mini-pulse">✚</span><span>WELLNESS CHECK</span><span class="live-dot"></span></div>
+              <div class="heart-line"><svg viewBox="0 0 236 77"><path d="M0 43h44l15-25 22 48 19-37 16 14h27l12-21 17 42 17-21h47"/></svg></div>
+              <div class="hero-card-bottom"><span>Little steps, lasting health.</span><span class="heart-badge">♡</span></div>
+            </div>
+            <div class="floating-pill pill-one"><span class="pill-icon">✦</span> Care that fits you</div>
+            <div class="floating-pill pill-two"><span class="pill-green">✓</span> Trusted by families</div>
+            <div class="hero-flower">✳</div>
+          </div>
+          <div class="hero-bottom-note"><span>01</span> EVERYDAY CARE, REIMAGINED</div>
+        </div>
+      </section>
+
+      <section class="services-section page-width" aria-labelledby="servicesTitle">
+        <div class="section-heading">
+          <div>
+            <p class="section-eyebrow">Care, your way</p>
+            <h2 id="servicesTitle">What can we help with?</h2>
+          </div>
+          <span class="section-aside"><span class="tiny-shield">✓</span> A little more care, every day</span>
+        </div>
+
+        <div class="service-tabs" role="tablist" aria-label="Choose a service">
+          <button class="service-tab is-active" role="tab" id="tab-medicines" aria-selected="true" aria-controls="serviceContent" data-service="medicines" type="button">
+            <span class="tab-icon tab-icon-medicine">✚</span><span><strong>Buy Medicines</strong><small>Delivered with care</small></span><span class="tab-chevron">↗</span>
+          </button>
+          <button class="service-tab" role="tab" id="tab-labs" aria-selected="false" aria-controls="serviceContent" data-service="labs" type="button">
+            <span class="tab-icon tab-icon-lab">⌁</span><span><strong>Book Lab Tests</strong><small>At-home sample collection</small></span><span class="tab-chevron">↗</span>
+          </button>
+          <button class="service-tab" role="tab" id="tab-doctors" aria-selected="false" aria-controls="serviceContent" data-service="doctors" type="button">
+            <span class="tab-icon tab-icon-doctor">♡</span><span><strong>Consult Doctors</strong><small>Care from trusted experts</small></span><span class="tab-chevron">↗</span>
+          </button>
+        </div>
+
+        <div class="catalog-heading" id="serviceContent" role="tabpanel" aria-labelledby="tab-medicines" tabindex="0">
+          <div>
+            <span class="catalog-eyebrow" id="catalogEyebrow">A few everyday essentials</span>
+            <h3 id="catalogTitle">Popular medicines</h3>
+          </div>
+          <button class="text-link" id="clearSearch" type="button" hidden>Clear search <span>×</span></button>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        <div class="empty-search" id="emptySearch" hidden>
+          <span class="empty-search-icon">⌕</span>
+          <h3>Nothing found just yet</h3>
+          <p>Try a different search or browse another care service.</p>
+        </div>
+
+        <div class="care-note"><span class="care-note-icon">✦</span><span><strong>A note on your care</strong> &nbsp;Products and prices shown are illustrative mock data for this demo.</span><span class="care-note-arrow">↗</span></div>
+      </section>
+
+      <section class="trust-strip" aria-label="Care highlights">
+        <div class="page-width trust-inner">
+          <div><span class="trust-icon">♧</span><span><strong>Thoughtful care</strong><small>Here for your everyday</small></span></div>
+          <div><span class="trust-icon">⌖</span><span><strong>At your doorstep</strong><small>Convenience that comes to you</small></span></div>
+          <div><span class="trust-icon">♡</span><span><strong>People first</strong><small>Care with a human touch</small></span></div>
+          <div class="trust-signoff">A little more <em>you.</em></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer page-width">
+      <a class="brand footer-brand" href="#" aria-label="Apollo 24|7 home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span class="brand-name">Apollo <strong>24|7</strong></span>
+      </a>
+      <p>Made with care. This is an independent demo with fictional listings.</p>
+      <span>© 2026 Care, made simpler.</span>
+    </footer>
+
+    <div class="overlay" id="cartOverlay" hidden></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-hidden="true">
+      <div class="drawer-header">
+        <div><span class="drawer-eyebrow">Your picks, all together</span><h2 id="cartTitle">Your cart <span id="drawerItemCount">(0)</span></h2></div>
+        <button class="icon-button" id="closeCart" type="button" aria-label="Close cart">×</button>
+      </div>
+      <div class="drawer-delivery"><span>⌖</span><span>Delivering to <strong id="drawerLocation">Indiranagar, Bengaluru</strong></span><span class="delivery-check">✓</span></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-empty" id="cartEmpty">
+        <div class="empty-bag">♡</div>
+        <h3>Your cart is taking a breather</h3>
+        <p>Add a little care to your day. Your picks will show up here.</p>
+        <button class="button button-teal" id="continueShopping" type="button">Explore care</button>
+      </div>
+      <div class="cart-summary" id="cartSummary" hidden>
+        <div class="summary-row"><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+        <div class="summary-row"><span>Delivery</span><strong class="free-delivery">FREE</strong></div>
+        <div class="summary-total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+        <p class="cart-disclaimer" id="cartDisclaimer">Illustrative prices only. No order will be placed.</p>
+        <button class="button button-checkout" id="checkoutButton" type="button">Continue <span>→</span></button>
+      </div>
+    </aside>
+
+    <div class="modal-backdrop" id="prescriptionModal" hidden>
+      <section class="prescription-modal" role="dialog" aria-modal="true" aria-labelledby="prescriptionTitle">
+        <button class="icon-button modal-close" id="closePrescription" type="button" aria-label="Close prescription translator">×</button>
+        <div class="modal-heading">
+          <div class="modal-icon">✦</div>
+          <p class="section-eyebrow">A little help with the handwriting</p>
+          <h2 id="prescriptionTitle">Prescription, meet plain English.</h2>
+          <p>Translate a prescription image securely, or try the sample.</p>
+        </div>
+        <div class="translator-demo-note"><span>ⓘ</span><span><strong>Privacy &amp; safety</strong> — Uploaded images are sent to this app’s serverless translator and Google Gemini. The API key stays server-side. AI readings can be wrong; confirm every instruction with your prescriber or pharmacist.</span></div>
+        <p class="popover-note" id="prescriptionStatus" role="status" aria-live="polite" hidden></p>
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-icon">↑</div>
+          <strong id="uploadTitle">Have a prescription photo?</strong>
+          <span id="uploadDescription">Choose a prescription image, or use the sample below.</span>
+          <label class="button button-outline upload-label" for="prescriptionFile">Choose an image</label>
+          <input id="prescriptionFile" type="file" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" hidden>
+          <button class="sample-link" id="trySample" type="button"><span>✦</span> Try Sample Handwritten Prescription</button>
+        </div>
+        <div class="scan-panel" id="scanPanel" hidden aria-live="polite">
+          <div class="scan-paper"><span class="scan-scribble">Rx<br>1-0-1<br>OD AC</span><span class="scan-beam"></span></div>
+          <div><strong id="scanTitle">Reading your prescription...</strong><span id="scanDescription">Sending the image to the secure serverless translator</span></div>
+          <div class="scan-progress"><span></span></div>
+        </div>
+        <div class="decoded-panel" id="decodedPanel" hidden>
+          <div class="decoded-heading"><span class="decoded-check">✓</span><div><strong>Here’s the plain-English version</strong><span id="decodedSource">Sample translation</span></div></div>
+          <div class="decoded-list" id="decodedList"></div>
+          <p class="decoded-safety">AI can misread handwriting or shorthand. This is not medical advice; verify every medicine and instruction with your doctor or pharmacist.</p>
+          <button class="button button-teal add-decoded-button" id="addDecoded" type="button">Add All Decoded Medicines to Cart <span>→</span></button>
+        </div>
+        <div class="modal-footnote"><span>♡</span> Your image is sent for translation only when you choose it. The sample works offline.</div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
