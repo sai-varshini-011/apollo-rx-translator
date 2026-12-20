@@ -66,7 +66,7 @@ For this project, I studied the live **Apollo 24|7** web application and recreat
 
 ## Note
 
-Built for educational and demonstration purposes. This tool is meant to make prescriptions easier to understand—please verify final dosages with your doctor or pharmacist.
+Built for educational and demonstration purposes. This tool is meant to make prescriptions easier to understand, please verify final dosages with your doctor or pharmacist.
 ---
 
 © 2026 M Sai Varshini. All rights reserved.
