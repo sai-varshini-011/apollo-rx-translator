@@ -27,12 +27,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .announcement-divider { color: #79b4ac; }
 .site-header { height: 78px; padding: 0 max(32px, calc((100% - 1200px) / 2)); display: flex; align-items: center; gap: 27px; background: white; border-bottom: 1px solid #edf1f0; position: relative; z-index: 20; }
 .brand { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; }
-.brand-mark { width: 29px; height: 29px; position: relative; display: inline-block; transform: rotate(45deg); }
-.brand-mark::before, .brand-mark::after, .brand-mark span { content: ""; position: absolute; background: var(--teal); border-radius: 3px; }
-.brand-mark::before { width: 8px; height: 29px; left: 10px; top: 0; }
-.brand-mark::after { height: 8px; width: 29px; top: 10px; left: 0; }
-.brand-mark span { z-index: 1; background: #fff; width: 3px; height: 3px; top: 13px; left: 13px; border-radius: 50%; }
-.brand-mark span + span { display: none; }
+.brand-mark { width: 29px; height: 29px; position: relative; display: inline-block; color: var(--teal); }
+.brand-mark svg { display: block; width: 29px; height: 29px; fill: currentColor; }
 .brand-name { font-family: Manrope, sans-serif; font-size: 18px; font-weight: 500; letter-spacing: -.06em; white-space: nowrap; }
 .brand-name strong { color: var(--teal); font-weight: 800; letter-spacing: -.08em; }
 .header-location { position: relative; flex: 0 0 auto; display: flex; flex-direction: column; gap: 3px; min-width: 193px; }
@@ -66,7 +62,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .hero::before { content: ""; position: absolute; right: -120px; top: -180px; width: 650px; height: 650px; border: 1px solid rgba(221, 255, 242, .15); border-radius: 50%; box-shadow: 0 0 0 30px rgba(221, 255, 242, .045), 0 0 0 75px rgba(221, 255, 242, .04), 0 0 0 125px rgba(221, 255, 242, .035); }
 .hero-copy { position: relative; z-index: 2; max-width: 520px; }
 .hero-kicker { display: flex; align-items: center; gap: 7px; color: #c3ede0; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
-.sparkle { font-size: 14px; color: #c9ef9a; }
+.sparkle { display: inline-flex; flex: 0 0 14px; align-items: center; justify-content: center; width: 14px; height: 14px; color: #c9ef9a; }
+.sparkle svg { display: block; width: 14px; height: 14px; fill: currentColor; }
 .hero h1 { margin: 15px 0 11px; font: 800 43px/1.1 Manrope, sans-serif; letter-spacing: -.055em; }
 .hero h1 span { color: #cef0b3; }
 .hero-copy > p { max-width: 360px; margin: 0; color: #d3efea; font-size: 12px; line-height: 1.7; }
@@ -165,7 +162,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .trust-signoff { justify-self: end; color: #8a9d97; font: 600 12px Manrope, sans-serif; }
 .trust-signoff em { color: var(--teal); font-size: 21px; font-weight: 800; }
 .site-footer { min-height: 63px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.footer-brand .brand-mark { width: 21px; height: 21px; transform: rotate(45deg) scale(.72); transform-origin: left center; margin-right: -6px; }
+.footer-brand .brand-mark { width: 21px; height: 21px; transform: scale(.72); transform-origin: left center; margin-right: -6px; }
 .footer-brand .brand-name { font-size: 13px; }
 .site-footer p, .site-footer > span { color: #9ba8a7; font-size: 8px; }
 
@@ -216,6 +213,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .modal-close { position: absolute; top: 17px; right: 17px; }
 .modal-heading { text-align: center; }
 .modal-icon { display: grid; place-items: center; width: 42px; height: 42px; margin: 0 auto 10px; border-radius: 12px; background: #e8f6ef; color: var(--teal); font-size: 22px; }
+.modal-icon svg { display: block; width: 22px; height: 22px; fill: currentColor; }
 .modal-heading .section-eyebrow { margin-bottom: 5px; font-size: 8px; }
 .modal-heading h2 { margin: 0; font: 800 22px/1.2 Manrope, sans-serif; letter-spacing: -.05em; }
 .modal-heading > p:last-child { margin: 7px 0 15px; color: #899896; font-size: 10px; }
@@ -231,7 +229,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .button-outline:hover { background: #eff8f4; }
 .upload-label { cursor: pointer; }
 .sample-link { margin-top: 11px; padding: 4px; border: 0; background: none; color: var(--teal); font-size: 9px; font-weight: 700; cursor: pointer; }
-.sample-link span { margin-right: 4px; color: #d18468; }
+.sample-link span { display: inline-flex; align-items: center; justify-content: center; width: 9px; height: 9px; margin-right: 4px; color: #d18468; vertical-align: -1px; }
+.sample-link span svg { display: block; width: 9px; height: 9px; fill: currentColor; }
 .scan-panel { position: relative; min-height: 114px; display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 13px; overflow: hidden; border: 1px solid #e5eeea; border-radius: 7px; background: #fbfdfc; }
 .scan-paper { position: relative; flex: 0 0 59px; height: 72px; overflow: hidden; display: grid; place-items: center; border: 1px solid #e9e3d8; background: #fffdf6; color: #5f7381; font: italic 11px/1.3 Georgia, serif; transform: rotate(-3deg); }
 .scan-scribble { position: relative; z-index: 1; opacity: .8; }
@@ -285,7 +284,7 @@ body.no-scroll { overflow: hidden; }
   .announcement { height: 28px; font-size: 8px; }
   .site-header { height: auto; min-height: 105px; padding: 12px 17px 10px; display: grid; grid-template-columns: 1fr auto; grid-template-rows: 29px 38px; gap: 9px 10px; }
   .brand { grid-column: 1; grid-row: 1; }
-  .brand-mark { width: 22px; height: 22px; transform: rotate(45deg) scale(.78); transform-origin: left center; margin-right: -5px; }
+  .brand-mark { width: 22px; height: 22px; transform: scale(.78); transform-origin: left center; margin-right: -5px; }
   .brand-name { font-size: 16px; }
   .header-location { grid-column: 1; grid-row: 2; min-width: 0; display: block; }
   .header-location .eyebrow { display: none; }
