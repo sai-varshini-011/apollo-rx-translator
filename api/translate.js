@@ -40,6 +40,17 @@ function respond(res, status, payload) {
   return res.status(status).json(payload);
 }
 
+function parseRequestBody(body) {
+  if (typeof body === "string") {
+    try {
+      body = JSON.parse(body);
+    } catch {
+      return null;
+    }
+  }
+  return body && typeof body === "object" && !Array.isArray(body) ? body : null;
+}
+
 function normalizeMedicines(payload) {
   if (!payload || !Array.isArray(payload.medicines) || payload.medicines.length === 0 || payload.medicines.length > MAX_MEDICINES) {
     throw new Error("The model returned an invalid medicine list.");
@@ -79,12 +90,16 @@ module.exports = async function handler(req, res) {
 
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey || apiKey === "your_key_here") {
-    return respond(res, 503, { error: "Translation service is not configured. Set GEMINI_API_KEY in the server environment." });
+    return respond(res, 500, { error: "GEMINI_API_KEY is missing from the environment." });
   }
 
-  const body = req.body;
-  const imageBase64 = body && typeof body.imageBase64 === "string" ? body.imageBase64 : "";
-  const mimeType = body && typeof body.mimeType === "string" ? body.mimeType.toLowerCase() : "";
+  const body = parseRequestBody(req.body);
+  if (!body) {
+    return respond(res, 400, { error: "Request body must be valid JSON." });
+  }
+
+  const imageBase64 = typeof body.imageBase64 === "string" ? body.imageBase64 : "";
+  const mimeType = typeof body.mimeType === "string" ? body.mimeType.toLowerCase() : "";
   if (!allowedMimeTypes.has(mimeType)) {
     return respond(res, 415, { error: "Use a JPEG, PNG, WebP, HEIC, or HEIF image." });
   }
@@ -113,12 +128,10 @@ module.exports = async function handler(req, res) {
 
   let upstreamResponse;
   try {
-    upstreamResponse = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+    upstreamResponse = await fetch(url, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         contents: [{
           parts: [
@@ -132,19 +145,28 @@ module.exports = async function handler(req, res) {
         },
       }),
     });
-  } catch {
-    return respond(res, 502, { error: "Could not connect to Gemini. Please try again." });
-  }
-
-  if (!upstreamResponse.ok) {
-    return respond(res, 502, { error: `Gemini request failed (HTTP ${upstreamResponse.status}). Check server configuration, model access, and quota.` });
+  } catch (error) {
+    return respond(res, 502, { error: error.message });
   }
 
   let upstreamResult;
   try {
     upstreamResult = await upstreamResponse.json();
-  } catch {
-    return respond(res, 502, { error: "Gemini returned an unreadable response. Please try again." });
+  } catch (error) {
+    return respond(res, 502, { error: error.message });
+  }
+
+  if (!upstreamResult || typeof upstreamResult !== "object") {
+    return respond(res, 502, { error: "Gemini returned an invalid response." });
+  }
+  if (upstreamResult.error) {
+    const errorMessage = typeof upstreamResult.error.message === "string"
+      ? upstreamResult.error.message
+      : `Gemini API returned HTTP ${upstreamResponse.status}.`;
+    return respond(res, upstreamResponse.ok ? 502 : upstreamResponse.status, { error: errorMessage });
+  }
+  if (!upstreamResponse.ok) {
+    return respond(res, upstreamResponse.status, { error: `Gemini API returned HTTP ${upstreamResponse.status}.` });
   }
 
   const responseText = upstreamResult.candidates?.[0]?.content?.parts
@@ -152,14 +174,13 @@ module.exports = async function handler(req, res) {
     .join("")
     .trim();
   if (!responseText) {
-    return respond(res, 502, { error: "Gemini could not read this image. Try a clearer photo." });
+    return respond(res, 502, { error: "Gemini returned no text for this image." });
   }
 
-  let parsed;
   try {
-    parsed = JSON.parse(responseText.replace(/^```(?:json)?\s*|\s*```$/g, ""));
+    const parsed = JSON.parse(responseText.replace(/^```(?:json)?\s*|\s*```$/g, ""));
     return respond(res, 200, { medicines: normalizeMedicines(parsed) });
-  } catch {
-    return respond(res, 502, { error: "Gemini returned an invalid medicine list. Please try again." });
+  } catch (error) {
+    return respond(res, 502, { error: error.message });
   }
 };

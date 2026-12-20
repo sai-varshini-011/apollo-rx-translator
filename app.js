@@ -352,11 +352,19 @@ async function translateImage(file) {
     });
 
     if (state.uploadAbortController !== controller) return;
+    let result;
+    try {
+      result = await response.json();
+    } catch (error) {
+      throw new Error(error.message);
+    }
     if (!response.ok) {
-      throw new Error(`Translation failed (HTTP ${response.status}). Check the Vercel function configuration and try again.`);
+      const errorMessage = typeof result?.error === "string"
+        ? result.error
+        : `Translation API returned HTTP ${response.status}.`;
+      throw new Error(errorMessage);
     }
 
-    const result = await response.json();
     const medicines = normalizeMedicines(result);
     if (state.uploadAbortController !== controller) return;
     showDecoded(medicines, `Extracted ${medicines.length} ${medicines.length === 1 ? "medicine" : "medicines"} · verify carefully`);
