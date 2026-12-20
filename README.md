@@ -64,10 +64,9 @@ For this project, I studied the live **Apollo 24|7** web application and recreat
 
 ---
 
-## Disclaimer
+## Note
 
-This is a demo project built for educational purposes. AI can make mistakes when reading handwriting, so always double-check dosage instructions with a licensed doctor or pharmacist.
-
+Built for educational and demonstration purposes. This tool is meant to make prescriptions easier to understand—please verify final dosages with your doctor or pharmacist.
 ---
 
 © 2026 M Sai Varshini. All rights reserved.
